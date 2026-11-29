@@ -1,2 +1,102 @@
-# GeminiNotebookFlutter
-A Gemini Notebook that's receiving Dart and Flutter information from the official documentation.
+## Gemini Notebook - Flutter Master
+
+A Gemini Notebook that's feeded with Dart and Flutter information from the official documentation.
+
+## Objective 🎯
+
+Create a Notebook specialized in Dart and Flutter programming to help developers in studies, check
+the documentation and improve you knowledge faster.
+
+## Sources 🗃️
+
+[FlutterDocs](https://docs.flutter.dev/) - Flutter official documentation
+
+[DartDocs](https://dart.dev/docs) - Dart official documentation
+
+[FlameDocs](https://docs.flame-engine.org/latest/) - Flame(Flutter Game Engine) official documentation
+
+[RiverpodDocs](https://riverpod.dev/docs/introduction/getting_started) - Riverpod(State Management Package) official documentation
+
+[ServerpodDocs](https://docs.serverpod.dev/) - Serverpod(Backend in Dart for Flutter apps) official documentation
+
+[FlutterBlog](https://flutter.dev/blog) - Flutter News
+
+[PubDev](https://pub.dev/) - Flutter and Dart package repository
+
+[Feature-First_vs_Layer-First](https://blog.stackademic.com/feature-first-vs-layer-first-architecture-in-flutter-which-one-scales-better-4025728a62b8) - How both architectures works (pros and cons)
+
+[Feature-First_vs_Layer-First](https://codewithandrea.com/articles/flutter-project-structure/) - Another article about both architectures works
+
+## Notebook Behaviour 😇
+
+The notebook is asked to behave as a **Flutter specialist** and give simple and clear answers
+
+## Questions and Answers ❔💬
+
+**Question:** Me explique as ferramentas que o Dart possui para tratar com Async Programming. Busque por informações na documentação oficial do Dart que disponibilizei na fonte. Não se esqueça como deve agir na resposta, Especialista em Flutter, porém explicações simples, claras e completas.
+
+**Answer:**
+
+Como especialista em Flutter e Dart, preparei uma explicação simples, clara e completa sobre as ferramentas que a documentação oficial do Dart oferece para **Programação Assíncrona (Async Programming)** e concorrência[1].
+
+O ecossistema do Dart organiza o desenvolvimento assíncrono em torno da biblioteca **dart:async** e do modelo de concorrência por **Isolates**[1]:
+
+---
+
+### 1\. **Future** **(junto com** **async** **e** **await** **)**
+
+* **O que é:** Um `Future` representa uma operação assíncrona que entregará um **único valor ou um erro** em algum momento no futuro[1].
+* **Como funciona:** Quando você executa uma tarefa que demanda tempo (como uma requisição HTTP, leitura de banco de dados ou acesso a arquivos), o Dart retorna um objeto `Future` imediatamente.
+* **Uso com** **async** **e** **await** **:**
+  * Marcar uma função com a palavra-chave `async` permite usar `await` dentro dela[1].
+  * O `await` suspende temporariamente a execução daquela função até que o `Future` seja resolvido, permitindo escrever código assíncrono com a clareza e sintaxe de um código síncrono[1].
+* **Tratamento de erros:** A documentação indica o uso de blocos `try-catch` convencionais ao usar `await`, ou métodos específicos de captura de exceções em `Futures`[1].
+
+---
+
+### 2\. **Stream**
+
+* **O que é:** Enquanto um `Future` entrega apenas um valor final, uma `Stream` é uma **sequência contínua de eventos ou dados assíncronos** emitidos ao longo do tempo[1].
+* **Como funciona:** Você pode registrar ouvintes (`listen`) em uma `Stream` para redefinir o comportamento da aplicação a cada novo dado, erro ou quando a transmissão for encerrada[1].
+* **Aplicações práticas:** É a ferramenta ideal para fluxos de dados em tempo real, como conexões via WebSockets, leitura continuada de sensores ou gerenciamento reativo de estado no Flutter[1].
+
+---
+
+### 3\. **Biblioteca Core** **dart:async**
+
+* **O que é:** É a biblioteca padrão do SDK do Dart focada exclusivamente em prover as abstrações fundamentais e utilitários para programação assíncrona[1].
+* **O que contém:** Além de definir os tipos base `Future` e `Stream`, oferece recursos para criação, manipulação e transformação de eventos assíncronos[1].
+
+---
+
+### 4\. **Isolates** **(Concorrência e Paralelismo)**
+
+* **O que é:** O Dart executa código em uma única thread por padrão (usando um Event Loop), mas a documentação inclui os **Isolates** na sua seção de concorrência para processamento paralelo[1].
+* **Como funciona:** Diferente das threads tradicionais de outras linguagens, cada `Isolate` possui seu próprio bloco de memória isolado e seu próprio Event Loop, comunicando-se apenas por troca de mensagens[1].
+* **Quando utilizar:** É essencial para operações pesadas de processamento de CPU (como manipulação de imagens grandes ou computação intensa), garantindo que a interface gráfica (UI) do Flutter continue fluida e sem travamentos[1].
+
+---
+
+### 💡 Guia Rápido de Escolha
+
+* **Future**: Quando você precisa de **um único resultado** assíncrono[1].
+* **Stream**: Quando você precisa escutar **múltiplos valores contínuos** ao longo do tempo[1].
+* **Isolates**: Quando precisa de **paralelismo real para tarefas pesadas** que não devem bloquear a UI[1].
+
+💡 *Se quiser, podemos montar um exemplo prático em código mostrando como aplicar* *FutureBuilder* *ou* *StreamBuilder* *no Flutter para consumir essas ferramentas!*
+
+**Question:** Excelente explicação. Por favor continue discorrendo e pode desenvolver exemplos mostrando diversos casos.
+
+**Answer:**
+
+Com base na documentação oficial do Dart e do Flutter disponibilizada nas fontes, aprofundo a seguir cada uma dessas ferramentas com exemplos práticos, organizados pelos cenários mais comuns do desenvolvimento mobile[1][2].
+
+---
+
+### **Caso 1: Operações Únicas de Busca de Dados (** **Future** **\+** **FutureBuilder** **)**
+
+Quando você precisa realizar uma ação assíncrona que entrega **apenas um resultado** ou um erro (como consultar uma API REST ou ler um arquivo local), utiliza-se o `Future` com as palavras-chave `async` e `await`[1].
+
+#### **1\. Função Assíncrona com Tratamento de Erros:**
+
+// Função que simula uma busca assíncrona Future
